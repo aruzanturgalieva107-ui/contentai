@@ -1,0 +1,15 @@
+# Не попадают в образ: секреты, локальные окружения, данные и сборки
+**/.env
+backend/.venv
+backend/data
+backend/reports
+backend/tests
+**/__pycache__
+.pytest_cache
+frontend/node_modules
+frontend/dist
+**/*.tsbuildinfo
+docs
+*.zip
+*.bat
+.git

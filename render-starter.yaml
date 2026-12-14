@@ -1,0 +1,33 @@
+# Render Blueprint для ContentAI — ПЛАТНЫЙ вариант с постоянным хранением SQLite.
+# Тариф Starter + постоянный диск 1 ГБ, смонтированный в /var/data.
+# База переживает деплои, перезапуски и простои. Сервис не «засыпает».
+#
+# Как использовать: в Render при создании Blueprint укажите путь к файлу
+# deploy/render-starter.yaml (поле Blueprint Path) или замените содержимое
+# корневого render.yaml этим файлом. Подробности: docs/DEPLOY_RENDER.md
+
+services:
+  - type: web
+    name: contentai
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: contentai-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_TIMEOUT
+        value: "90"
+      - key: DATABASE_PATH
+        value: /var/data/contentai.db   # файл базы на постоянном диске
+      - key: SEED_DEMO_PRODUCTS
+        value: "true"                   # примеры добавятся только в пустую базу при первом запуске

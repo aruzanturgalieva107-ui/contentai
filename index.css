@@ -1,0 +1,97 @@
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/unbounded";
+@import "tailwindcss";
+
+/* ===== Дизайн-система ContentAI: «Creative AI Studio» =====
+   Молочный фон, графитовый текст, синий акцент, пастельные поля. */
+@theme {
+  --font-sans: "Onest Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Unbounded Variable", "Onest Variable", "Segoe UI", sans-serif;
+
+  --color-milk: #f7f4ee;
+  --color-milk-deep: #efeae1;
+  --color-paper: #fffdf9;
+  --color-ink: #1c1b22;
+  --color-ink-soft: #3a3843;
+  --color-mute: #6d6a78;
+  --color-line: #e6e0d5;
+
+  --color-brand-50: #eef3ff;
+  --color-brand-100: #dde7ff;
+  --color-brand-200: #bcd0ff;
+  --color-brand-400: #5b8bff;
+  --color-brand-500: #3a6ff5;
+  --color-brand-600: #2459e8;
+  --color-brand-700: #1a45c4;
+  --color-brand-900: #0f2466;
+
+  /* пастельные поля и их «чернила» для текста */
+  --color-lilac: #e3eaff;
+  --color-peach: #ffe6d6;
+  --color-peach-ink: #94461b;
+  --color-mint: #dbf3e7;
+  --color-mint-ink: #1d6a46;
+  --color-butter: #fff1c4;
+  --color-butter-ink: #7a5800;
+  --color-sky: #d7f1f3;
+  --color-sky-ink: #12606b;
+  --color-rose: #ffe0e8;
+  --color-rose-ink: #9a2b4c;
+
+  --radius-xl2: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(28 27 34 / 0.04), 0 8px 24px -12px rgb(28 27 34 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(28 27 34 / 0.05), 0 18px 40px -18px rgb(26 69 196 / 0.35);
+
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pop: pop 0.25s ease-out both;
+}
+
+@keyframes rise {
+  from { transform: translateY(10px); }
+  to { transform: none; }
+}
+@keyframes pop {
+  from { transform: scale(0.97); }
+  to { transform: none; }
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  @apply bg-milk text-ink antialiased;
+  font-feature-settings: "ss01";
+}
+
+::selection { background: var(--color-brand-200); }
+
+@layer components {
+  .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-[15px] text-ink placeholder:text-mute/70 transition;
+    @apply hover:border-brand-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none;
+    @apply disabled:bg-milk disabled:text-mute;
+  }
+  .input-error { @apply border-rose-ink/50 focus:border-rose-ink focus:ring-rose; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink-soft; }
+  .hint { @apply mt-1.5 text-xs leading-relaxed text-mute; }
+
+  .card { @apply rounded-[var(--radius-xl2)] border border-line bg-paper shadow-[var(--shadow-soft)]; }
+  .card-hover { @apply transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[var(--shadow-lift)]; }
+
+  .chip {
+    @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 text-sm text-ink-soft transition select-none;
+    @apply hover:border-brand-200 hover:bg-brand-50;
+  }
+  .chip[aria-pressed="true"], .chip[aria-checked="true"], .chip-on {
+    @apply border-brand-600 bg-brand-600 text-white hover:bg-brand-700;
+  }
+
+  .section-title { @apply text-[13px] font-semibold text-mute; }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

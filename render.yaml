@@ -1,0 +1,31 @@
+# Render Blueprint для ContentAI — БЕСПЛАТНЫЙ вариант.
+# Один веб-сервис из Dockerfile: FastAPI отдаёт API и собранный React-сайт по одной ссылке.
+#
+# ВАЖНО про данные: на бесплатном тарифе Render нет постоянного диска.
+# Файл SQLite стирается при каждом деплое, перезапуске и «засыпании» сервиса
+# (после 15 минут без посетителей). При старте база создаётся заново
+# с товарами-примерами, поэтому приложение всегда работает, но история не сохраняется.
+# Для постоянного хранения используйте deploy/render-starter.yaml (тариф Starter + диск).
+# Подробности: docs/DEPLOY_RENDER.md
+
+services:
+  - type: web
+    name: contentai
+    runtime: docker
+    plan: free
+    region: frankfurt          # ближайший к Казахстану регион Render
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false            # Render спросит значение при создании; в репозиторий ключ не попадает
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_TIMEOUT
+        value: "90"
+      - key: DATABASE_PATH
+        value: data/contentai.db
+      - key: SEED_DEMO_PRODUCTS
+        value: "true"
